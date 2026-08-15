@@ -2,7 +2,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data/
-outputs/checkpoints/
+outputs/
 *.pt
 .venv/
 .DS_Store

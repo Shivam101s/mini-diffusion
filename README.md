@@ -56,21 +56,27 @@ cleaner output than the raw optimizer trajectory.
 
 ## Results
 
-_Trained for `N` steps, batch size 128, on a single RTX 4070 Ti._
+_Trained for 15,000 steps, batch size 128, on a single RTX 4070 Ti (~43 minutes)._
 
 Sample quality over the course of training (DDIM, 50 steps, from the EMA
-weights):
+weights) — pure noise at step 1,000 to recognizable CIFAR-10 structure
+(frogs, birds, horses, dogs) by step 15,000:
 
-<!-- RESULTS_PLACEHOLDER -->
+![Sample progression over training](assets/progression.png)
 
-Loss curve:
+Loss curve — the sharp initial drop and long plateau are the expected shape
+for this objective:
 
-<!-- LOSS_PLACEHOLDER -->
+![Training loss curve](assets/loss_curve.png)
 
 This isn't chasing SOTA FID — it's a single-GPU, bounded-compute run meant
 to demonstrate the full pipeline working correctly end to end. The obvious
 next steps for better sample quality: more training steps, a larger base
 channel count, and classifier-free guidance for conditional generation.
+
+The trained checkpoint (EMA + raw weights, ~74MB) is attached to the
+[latest release](https://github.com/Shivam101s/mini-diffusion/releases/latest)
+so you can run `sample.py` directly without retraining.
 
 ## Usage
 
